@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  mqtt-broker:
+    image: eclipse-mosquitto:2.0
+    container_name: navbea-mqtt-broker
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+    command: mosquitto -c /mosquitto/config/mosquitto.conf
+
+  mqtt-processor:
+    build: .
+    container_name: navbea-mqtt-processor
+    environment:
+      - INPUT_MQTT_HOST=mqtt-broker
+      - OUTPUT_MQTT_HOST=mqtt-broker
+      - INPUT_MQTT_USERNAME=${INPUT_MQTT_USERNAME:-}
+      - INPUT_MQTT_PASSWORD=${INPUT_MQTT_PASSWORD:-}
+      - OUTPUT_MQTT_USERNAME=${OUTPUT_MQTT_USERNAME:-}
+      - OUTPUT_MQTT_PASSWORD=${OUTPUT_MQTT_PASSWORD:-}
+      - MAX_WORKERS=20
+      - QUEUE_SIZE=10000
+      - BATCH_SIZE=100
+    depends_on:
+      - mqtt-broker
+    restart: unless-stopped
+
+  performance-test:
+    build: .
+    container_name: navbea-performance-test
+    environment:
+      - MQTT_HOST=mqtt-broker
+    depends_on:
+      - mqtt-broker
+      - mqtt-processor
+    command: python performance_test.py
+    profiles:
+      - test

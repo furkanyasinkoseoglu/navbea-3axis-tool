@@ -1,0 +1,55 @@
+# MQTT 3-Axis Data Processor Environment Variables Template
+# Copy this file to .env and modify as needed
+
+# MQTT Input Settings
+INPUT_MQTT_HOST=navbea.com
+INPUT_MQTT_PORT=1883
+INPUT_MQTT_TOPIC_PATTERN=navbea/gw/kg01/+
+
+# MQTT Output Settings
+OUTPUT_MQTT_HOST=navbea.com
+OUTPUT_MQTT_PORT=1883
+OUTPUT_MQTT_TOPIC=processed/3axis/data
+
+# MQTT Authentication (Optional)
+# Input MQTT Authentication
+INPUT_MQTT_USERNAME=
+INPUT_MQTT_PASSWORD=
+
+# Output MQTT Authentication
+OUTPUT_MQTT_USERNAME=
+OUTPUT_MQTT_PASSWORD=
+
+# Performance Settings
+MAX_WORKERS=20
+QUEUE_SIZE=10000
+BATCH_SIZE=100
+
+# Logging Settings
+LOG_LEVEL=INFO
+
+# Connection Settings
+MAX_RETRIES=5
+RETRY_DELAY=1
+
+# Batch Settings
+BATCH_INTERVAL=1.0
+
+# DMAC Filter Settings
+ENABLE_DMAC_FILTER=true
+MAX_FILTERED_DEVICES=5
+
+# Initial DMAC List (comma separated)
+INITIAL_DMAC_LIST=D149AF439669,D149AF439670,D149AF439671
+
+# Gateway Filter Settings
+ENABLE_GATEWAY_FILTER=false
+MAX_FILTERED_GATEWAYS=10
+
+# Initial Gateway List (comma separated)
+INITIAL_GATEWAY_LIST=A810,A811,A812
+
+# Dataset Collection Settings
+ENABLE_DATASET_COLLECTION=false
+DATASET_OUTPUT_DIR=datasets
+DATASET_MAX_FILE_SIZE_MB=100

@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.pyc
+.DS_Store
+
+# Datasets and test outputs
+datasets/
+test_datasets/
+test_dataset_fix/
+*.jsonl
+*.jsonl.gz
+
+# Build / cache
+*.log
+.coverage
+.pytest_cache/
+
